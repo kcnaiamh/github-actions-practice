@@ -1,24 +1,23 @@
-name: 01 - Building Blocks
+name: Step Types
 
-on: push
+on:
+  workflow_dispatch:
 
 jobs:
-  echo-hello:
-    runs-on: ubuntu-latest
+  say-hello-inline-bash:
+    runs-on: ubuntu-24.04
     steps:
-      - name: Say hello
-        run: echo "hello world !!!!!!!!!!!!!!!"
+      - run: echo "Hello from $SHELL"
 
-  echo-goodbye:
-    runs-on: ubuntu-latest
+  say-hello-inline-python:
+    runs-on: ubuntu-24.04
     steps:
-      - name: Preparations before failing
-        run: echo "Lets do his 💪"
+      - run: print("Hello from PYTHON")
+        shell: python
 
-      - name: Failed step
-        run: |
-          echo "I will fail you"
-          exit 1
-
-      - name: Say goodbye
-        run: echo "Never say good byeee...!"
+  say-hello-action:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: sormuras/hello-world-java-action@eebf14a532b9c96d101b58a6521cba5ad0addf10 #v1
+        with:
+          who-to-greet: "Mona the Octocat"
